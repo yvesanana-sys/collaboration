@@ -1,12 +1,12 @@
 Changed files:
-  bot_with_proxy.py: 233491 → 14281 bytes, +40/−4475 lines [GATED]
+  bot_with_proxy.py: 233491 → 13909 bytes, +36/−4479 lines [GATED]
 
 ❌ FIX GUARD FAILED — do not merge:
-  • bot_with_proxy.py: shrank 233491 → 14281 bytes (−219210); gated files may shrink at most 1000 — probable truncation
+  • bot_with_proxy.py: shrank 233491 → 13909 bytes (−219582); gated files may shrink at most 1000 — probable truncation
   • bot_with_proxy.py: required component missing: 'def trading_loop'
   • bot_with_proxy.py: required component missing: 'app.run('
   • predeploy_check.py failed:
-  Checking bot_with_proxy.py: 383 lines, 14,281 bytes
+  Checking bot_with_proxy.py: 375 lines, 13,909 bytes
   Found 2 Flask routes
   All .py files parse cleanly
 
@@ -16,8 +16,8 @@ Changed files:
 ======================================================================
   ❌ PRE-DEPLOY CHECK FAILED — DO NOT DEPLOY
 ======================================================================
-  • bot_with_proxy.py is only 383 lines (floor 1500). Looks TRUNCATED — the complete file is ~3,800 lines.
-  • bot_with_proxy.py is only 14,281 bytes (floor 60,000). Looks TRUNCATED — the complete file is ~140 KB.
+  • bot_with_proxy.py is only 375 lines (floor 1500). Looks TRUNCATED — the complete file is ~3,800 lines.
+  • bot_with_proxy.py is only 13,909 bytes (floor 60,000). Looks TRUNCATED — the complete file is ~140 KB.
   • bot_with_proxy.py is MISSING: __main__ guard (program entry point)
   • bot_with_proxy.py is MISSING: app.run() — Flask server bind (without this the URL is dead)
   • bot_with_proxy.py is MISSING: app.run host=0.0.0.0 (Railway needs external bind)
