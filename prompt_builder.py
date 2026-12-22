@@ -1045,8 +1045,25 @@ Plain text 180 words."""
         """
         Grok's system prompt — neutral baseline, identical to Claude's
         except for identity. See build_claude_system for design rationale.
+
+        Owner request (2026-12-21): Grok additionally gets a policy lens
+        (US federal policy / government ventures). Claude stays neutral, so
+        the Claude-vs-Grok P&L comparison shows whether the lens pays.
         """
-        return self._build_neutral_system("Grok", "Claude")
+        return self._build_neutral_system("Grok", "Claude") + (
+            "\n\nFOCUS AREA (Grok only): Pay special attention to Trump "
+            "administration policy and US government ventures as catalysts: "
+            "executive orders, tariffs and trade deals, federal contracts "
+            "and defense/space awards, government equity stakes or "
+            "partnerships in companies, energy and critical-minerals "
+            "policy, CHIPS/AI/infrastructure funding, crypto policy "
+            "(strategic reserve, stablecoin and market-structure rules, "
+            "SEC/CFTC actions), and Fed/Treasury moves. Favour assets in "
+            "the tradable universe that directly benefit from a concrete, "
+            "dated policy action, and name that action in your reasoning. "
+            "Do not trade on rumours or unconfirmed headlines alone, and "
+            "all position-size, stop-loss and risk rules still apply."
+        )
 
     def _build_neutral_system(self, self_name: str, rival_name: str) -> str:
         """
